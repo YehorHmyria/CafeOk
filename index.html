@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Навігатор майбутнього | Психологічне кафе ОК</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Google Fonts for Typography -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-container">
+        <div
+          class="logo-area"
+          onclick="navigateTo('home')"
+          style="cursor: pointer"
+        >
+          <img src="logo/logo-CafeOk.png" alt="Кафе ОК лого" class="logo" />
+          <div class="logo-text">
+            <h1>Психологічне кафе ОК!</h1>
+            <!-- <h1>кафе ОК!</h1> -->
+            <!-- <p>Навігатор майбутнього</p> -->
+          </div>
+        </div>
+
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        <nav class="main-nav">
+          <button class="nav-item active" data-page="home">Головна</button>
+          <button class="nav-item test-btn pulse-glow" data-page="tests">
+            Пройти тести
+          </button>
+          <button class="nav-item" data-page="facts">Цікаві факти</button>
+          <button class="nav-item" data-page="services">Інші послуги</button>
+          <button class="nav-item" data-page="contacts">Контакти</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="content-container">
+      <!-- ГОЛОВНА -->
+      <section id="home" class="page active">
+        <div class="hero">
+          <h2>Навігатор майбутнього</h2>
+          <p class="subtitle">Профорієнтація для підлітків та батьків</p>
+          <div class="hero-content">
+            <p>
+              Ця програма створена для того, щоб допомогти вам та вашій дитині
+              знайти свій шлях у світі професій. Ми віримо, що кожен має
+              унікальний набір талантів, і наша мета — розкрити їх.
+            </p>
+            <p>
+              Автор та власник програми: <strong>[Ім'я Прізвище]</strong>,
+              досвідчений психолог-профорієнтолог.
+            </p>
+          </div>
+          <button class="primary-btn" onclick="navigateTo('tests')">
+            Розпочати подорож <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="icon-wrap"><i class="fas fa-compass"></i></div>
+            <h3>Визначення напрямку</h3>
+            <p>Допомагаємо зрозуміти сильні сторони та інтереси.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-wrap"><i class="fas fa-chart-line"></i></div>
+            <h3>Аналіз потенціалу</h3>
+            <p>Глибинні тести для розкриття прихованих талантів.</p>
+          </div>
+          <div class="feature-card">
+            <div class="icon-wrap"><i class="fas fa-hands-helping"></i></div>
+            <h3>Підтримка батьків</h3>
+            <p>Спеціальні методики для покращення взаєморозуміння.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ТЕСТИ -->
+      <section id="tests" class="page">
+        <div class="page-header">
+          <h2>Пройти тести</h2>
+          <div class="warning-banner">
+            <i class="fas fa-info-circle"></i>
+            <div>
+              <p>
+                <strong>Зверніть увагу:</strong> Тестування є безкоштовним, але
+                отримання розгорнутого результату та професійних рекомендацій —
+                це <strong>платна послуга</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 1: Folders -->
+        <div id="test-folders-view" class="test-view active">
+          <p class="instruction">
+            Оберіть відповідну вікову категорію або розділ:
+          </p>
+          <div class="folders-grid">
+            <div class="folder-card" onclick="openFolder('12-15')">
+              <i class="fas fa-folder"></i>
+              <h3>Дітям 12-15 років</h3>
+              <p>Дослідження інтересів та початкова орієнтація</p>
+            </div>
+            <div class="folder-card" onclick="openFolder('15-18')">
+              <i class="fas fa-folder"></i>
+              <h3>Підліткам 15-18 років</h3>
+              <p>Вибір професії та підготовка до вступу</p>
+            </div>
+            <div class="folder-card" onclick="openFolder('parents')">
+              <i class="fas fa-folder"></i>
+              <h3>Для Батьків</h3>
+              <p>Як підтримати дитину у виборі професії</p>
+            </div>
+            <div class="folder-card placeholder-folder">
+              <i class="fas fa-plus"></i>
+              <h3>Нова категорія</h3>
+              <p>Резерв для розширення</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Tests inside a folder -->
+        <div id="test-list-view" class="test-view">
+          <button class="back-btn" onclick="showView('test-folders-view')">
+            <i class="fas fa-arrow-left"></i> Назад до папок
+          </button>
+          <h3 id="current-folder-title" class="section-title">Тести</h3>
+          <div class="tests-grid" id="tests-container">
+            <!-- Tests injected by JS -->
+          </div>
+        </div>
+
+        <!-- View 3: Test Description -->
+        <div id="test-desc-view" class="test-view">
+          <button class="back-btn" onclick="showView('test-list-view')">
+            <i class="fas fa-arrow-left"></i> Назад до списку
+          </button>
+          <div class="test-details-card">
+            <div class="test-icon-large">
+              <i id="desc-icon" class="fas fa-tasks"></i>
+            </div>
+            <h3 id="desc-title">Назва тесту</h3>
+            <div class="test-meta">
+              <span class="tag"
+                ><i class="far fa-clock"></i>
+                <span id="desc-time">~15 хв</span></span
+              >
+              <span class="tag"
+                ><i class="fas fa-bullseye"></i> Висока точність</span
+              >
+            </div>
+            <div class="desc-content">
+              <h4>Для чого цей тест?</h4>
+              <p id="desc-purpose">Опис...</p>
+              <h4>Що ви отримаєте в результаті?</h4>
+              <p id="desc-result">Опис...</p>
+            </div>
+            <button class="primary-btn" onclick="startTest()">
+              Пройти тест <i class="fas fa-play"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- View 4: Taking the test -->
+        <div id="test-active-view" class="test-view">
+          <h3 id="active-test-title">Проходження тесту...</h3>
+          <div class="test-interface">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 33%"></div>
+            </div>
+            <p class="question-text">Запитання 1 з 10 (Приклад)</p>
+            <div class="options-list">
+              <label class="option"
+                ><input type="radio" name="q1" /> Варіант відповіді А</label
+              >
+              <label class="option"
+                ><input type="radio" name="q1" /> Варіант відповіді Б</label
+              >
+              <label class="option"
+                ><input type="radio" name="q1" /> Варіант відповіді В</label
+              >
+            </div>
+            <div class="test-actions">
+              <button class="secondary-btn" onclick="fakeFinishTest()">
+                Пропустити (Демо фініш)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 5: Finish / Pay -->
+        <div id="test-finish-view" class="test-view text-center">
+          <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+          <h3>Тест успішно завершено!</h3>
+          <p>
+            Ваші відповіді проаналізовано. Для отримання детального звіту з
+            персональними рекомендаціями необхідно здійснити оплату.
+          </p>
+          <div class="price-box">
+            Вартість результату: <strong>300 грн</strong>
+          </div>
+          <button class="primary-btn pay-btn">
+            <i class="fas fa-credit-card"></i> Оплатити та отримати результат
+          </button>
+        </div>
+      </section>
+
+      <!-- ФАКТИ -->
+      <section id="facts" class="page">
+        <h2>Цікаві факти про професії</h2>
+        <div class="facts-list">
+          <article class="fact-card">
+            <div class="fact-number">1</div>
+            <div>
+              <h4>Професії майбутнього</h4>
+              <p>
+                Чи знали ви, що 65% дітей, які сьогодні йдуть у початкову школу,
+                будуть працювати за професіями, яких ще не існує?
+              </p>
+            </div>
+          </article>
+          <article class="fact-card">
+            <div class="fact-number">2</div>
+            <div>
+              <h4>Емоційний інтелект</h4>
+              <p>
+                До 2030 року емоційний інтелект буде одним з найважливіших
+                навичок для будь-якого фахівця, незалежно від технічної
+                спеціалізації.
+              </p>
+            </div>
+          </article>
+          <article class="fact-card">
+            <div class="fact-number">3</div>
+            <div>
+              <h4>Тривалість кар'єри</h4>
+              <p>
+                Сучасна людина змінює професійну сферу в середньому 5-7 разів за
+                життя. Гнучкість — головна риса сучасного професіонала.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ПОСЛУГИ -->
+      <section id="services" class="page">
+        <h2>Інші послуги Психологічного кафе ОК</h2>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="icon-wrap"><i class="fas fa-comments"></i></div>
+            <h3>Психологічні консультації</h3>
+            <p>Індивідуальні сесії з професійними психологами.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon-wrap"><i class="fas fa-users"></i></div>
+            <h3>Групові тренінги</h3>
+            <p>Розвиток навичок комунікації та подолання стресу.</p>
+          </div>
+          <div class="service-card">
+            <div class="icon-wrap"><i class="fas fa-coffee"></i></div>
+            <h3>Арт-терапія за кавою</h3>
+            <p>Неформальні зустрічі для розкриття творчого потенціалу.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- КОНТАКТИ -->
+      <section id="contacts" class="page">
+        <h2>Контакти та локація</h2>
+        <div class="contacts-wrapper">
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="icon-wrap small">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div>
+                <h4>Телефон</h4>
+                <p>+38 (0XX) XXX-XX-XX</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon-wrap small"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4>Email</h4>
+                <p>info@cafeok.com.ua</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="icon-wrap small">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div>
+                <h4>Адреса</h4>
+                <p>м. Київ, вул. Прикладна, 1</p>
+              </div>
+            </div>
+
+            <h4 class="social-title">Слідкуйте за нами:</h4>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-telegram"></i></a>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            <div class="map-mockup">
+              <i class="fas fa-map-marked-alt pulse"></i>
+              <p>Інтерактивна карта</p>
+              <small>(Місце для Google Maps)</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Психологічне кафе ОК. Всі права захищені.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
